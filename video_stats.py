@@ -1,9 +1,28 @@
 import requests
+import json
 
 API_KEY ="AIzaSyDnDbEk14zp7DuPwEyfrczVPvw0DqiQQ14"
-CHANNEL_HANDEL = "venkatasairajeevsami"
+CHANNEL_HANDEL = "MrBeast"
 
-url =f"https://youtube.googleapis.com/youtube/v3/channels?part=contentDetails&forHandle={CHANNEL_HANDEL}&key={API_KEY}"
+def get_playlist_id():
 
-response = requests.get(url)
-print(response)
+    try:
+
+        url =f"https://youtube.googleapis.com/youtube/v3/channels?part=contentDetails&forHandle={CHANNEL_HANDEL}&key={API_KEY}"
+
+        response = requests.get(url)
+        response.raise_for_status()
+        data = response.json()
+        #print(json.dumps(data, indent=4))
+
+        channel_items = data["items"][0]
+
+        channel_playlists_id = channel_items["contentDetails"]["relatedPlaylists"]["uploads"]
+        #print(channel_playlists_id)
+        return channel_playlists_id
+
+    except requests.exceptions.RequestException as e:
+        raise e
+if __name__ == "__main__":
+    
+    get_playlist_id()
